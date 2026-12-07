@@ -2,7 +2,7 @@
   'use strict';
   const preferred = navigator.languages?.[0] || navigator.language || 'en';
   const p = String(preferred).toLowerCase();
-  const lang = /^zh(?:[-_]|$)/.test(p) ? 'zh' : /^uk(?:[-_]|$)/.test(p) ? 'uk' : 'en';
+  const lang = /^zh(?:[-_]|$)/.test(p) ? 'zh' : /^uk(?:[-_]|$)/.test(p) ? 'uk' : /^pt(?:[-_]|$)/.test(p) ? 'pt' : 'en';
   const messages = {
     zh: {
       title: 'UID 过滤', refresh: '刷新模块状态', enable: '启用过滤', loading: '正在读取模块状态…',
@@ -69,11 +69,33 @@
       defaultsAdded: 'Типові пакети додано. Збережіть, щоб застосувати.', emptyScope: 'Додайте принаймні один цільовий пакет.',
       saving: 'Збереження та застосування змін…', savedReboot: 'Конфігурацію збережено. Перезавантажте телефон, щоб завантажити новий модуль.',
       applied: 'Збережено й застосовано. Відкрийте вибрані додатки знову.'
+    },
+    pt: {
+      title: 'Filtro de UID', refresh: 'Atualizar estado do módulo', enable: 'Ativar filtragem', loading: 'Lendo o estado do módulo…',
+      scope: 'Apps alvo', defaults: 'Adicionar padrões', scopeHelp: 'A filtragem vale apenas para os pacotes listados abaixo. Adicione ou remova pacotes conforme necessário.',
+      inputLabel: 'Adicionar um nome de pacote', placeholder: 'ex.: com.example.app', add: 'Adicionar', listLabel: 'Lista de pacotes alvo',
+      emptyTitle: 'Nenhum app alvo ainda', emptyHelp: 'Digite um nome de pacote ou adicione os padrões.', about: 'Como usar',
+      aboutBefore: 'Filtra chamadas ', aboutAfter: ' nos apps selecionados para evitar detecção.',
+      applyHelp: 'Salvar e aplicar interrompe apenas os apps cujo estado de filtragem mudou. Reabra-os para aplicar as mudanças. Apps fora desta lista não são afetados. Os dados dos apps são preservados.',
+      connecting: 'Conectando ao módulo', save: 'Salvar e aplicar', builtin: 'Interno', remove: 'Remover {package}',
+      removed: 'Pacote removido. Salve para aplicar.', processing: 'Processando…', wait: 'Aguarde', disconnected: 'Módulo não conectado',
+      unsaved: 'Alterações não salvas', saved: 'Configuração salva', selected: '{count} apps selecionados', selectedOne: '{count} app selecionado',
+      pendingSave: ' · Salve para aplicar', disablePending: 'Salve para desativar a filtragem', disabled: 'Filtragem desativada',
+      updateNotice: 'Atualização pendente. Reinicie o celular para carregar o novo módulo.',
+      disabledNotice: 'O módulo está desativado no seu gerenciador. Ative a filtragem e salve para habilitá-lo.',
+      missingBridge: 'Abra este painel pela WebUI do seu gerenciador de módulos.', timeout: 'A operação expirou. Atualize o estado para conferir o resultado.',
+      operationFailed: 'Falha na operação do módulo', invalidResponse: 'Resposta inválida do módulo. Reabra este painel.',
+      invalidConfig: 'A configuração do módulo é inválida.', saveBeforeRefresh: 'Salve suas alterações antes de atualizar.',
+      invalidPackage: 'Digite um nome de pacote completo, como com.example.app.', duplicate: 'Este pacote já está na lista.',
+      limit: 'Você pode adicionar até 128 nomes de pacote.', added: 'Pacote adicionado. Salve para aplicar.', toggleChanged: 'Selecione “Salvar e aplicar” para aplicar suas alterações.',
+      defaultsAdded: 'Pacotes padrão adicionados. Salve para aplicar.', emptyScope: 'Adicione pelo menos um pacote alvo.',
+      saving: 'Salvando e aplicando as alterações…', savedReboot: 'Configuração salva. Reinicie o celular para carregar o novo módulo.',
+      applied: 'Salvo e aplicado. Reabra os apps selecionados.'
     }
   };
   const t = (key, values = {}) => (messages[lang][key] ?? messages.en[key] ?? key)
     .replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'pt' ? 'pt-BR' : lang;
   document.title = t('title') + ' · 泷泽';
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
   for (const attribute of ['aria-label', 'title', 'placeholder']) {
