@@ -1,3 +1,4 @@
+
 name: Build UID Filter Module
 
 on:
@@ -19,6 +20,7 @@ jobs:
           python-version: '3.11'
 
       - name: Set up Android NDK 27.3.13750724
+        id: setup-ndk
         uses: nttld/setup-ndk@v1
         with:
           ndk-version: r27c # r27c corresponds to NDK 27.3.13750724
