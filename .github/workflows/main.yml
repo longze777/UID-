@@ -19,13 +19,15 @@ jobs:
           python-version: '3.11'
 
       - name: Set up Android NDK 27.3.13750724
+        id: setup-ndk
         uses: nttld/setup-ndk@v1
         with:
-          ndk-version: r27c # r27c corresponds to NDK 27.3.13750724
-          add-to-path: false
+          ndk-version: r27c
+          link-to-sdk: true
 
       - name: Build cq-uid-seccomp ZIP
         env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
         run: |
           python3 tools/uid-seccomp-module/build.py --module-only
